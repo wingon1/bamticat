@@ -1,0 +1,17 @@
+{
+  "name": "desktop-claude-bot",
+  "version": "1.0.0",
+  "description": "Desktop Claude chatbot",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY electron ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

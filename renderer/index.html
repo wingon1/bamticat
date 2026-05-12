@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 타이틀바 (드래그 영역) -->
+    <div class="titlebar" id="titlebar">
+      <span class="titlebar-title">⚡ Claude</span>
+      <div class="titlebar-actions">
+        <button class="btn-icon" id="btn-minimize" title="최소화">−</button>
+        <button class="btn-icon btn-close" id="btn-close" title="숨기기">×</button>
+      </div>
+    </div>
+
+    <!-- API 키 설정 화면 -->
+    <div class="api-setup" id="api-setup">
+      <div class="setup-inner">
+        <div class="setup-icon">🔑</div>
+        <p class="setup-label">Anthropic API 키를 입력하세요</p>
+        <input type="password" id="api-key-input" placeholder="API 키 입력..." class="input" />
+        <button class="btn-primary" id="btn-save-key">저장하고 시작</button>
+        <p class="setup-hint">키는 앱 내에만 저장됩니다</p>
+      </div>
+    </div>
+
+    <!-- 채팅 화면 -->
+    <div class="chat-container" id="chat-container" style="display:none">
+      <!-- 고양이 펫 -->
+      <div class="pet-area" id="pet-area">
+        <canvas id="cat-canvas"></canvas>
+      </div>
+      <div id="chat-body" class="chat-body hidden">
+        <div class="messages" id="messages"></div>
+        <div class="input-area">
+          <textarea
+            id="user-input"
+            class="chat-input"
+            placeholder="메시지를 입력하세요... (Enter: 전송, Shift+Enter: 줄바꿈)"
+            rows="1"
+          ></textarea>
+          <button class="btn-send" id="btn-send">▶</button>
+        </div>
+        <div class="footer-actions">
+          <button class="btn-link" id="btn-clear">초기화</button>
+          <button class="btn-link" id="btn-save">저장</button>
+          <button class="btn-link" id="btn-history">히스토리</button>
+          <button class="btn-link" id="btn-change-key">키 변경</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 히스토리 패널 (오버레이) -->
+    <div class="history-panel hidden" id="history-panel">
+      <div class="history-header">
+        <span class="history-title">대화 히스토리</span>
+        <button class="btn-icon" id="btn-close-history">×</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="history-empty" id="history-empty">저장된 대화가 없습니다</div>
+      </div>
+      <div class="history-footer">
+        <div class="setting-row">
+          <span class="setting-label">로그인 시 자동 시작</span>
+          <label class="toggle">
+            <input type="checkbox" id="auto-start-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 저장 토스트 -->
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="cat.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

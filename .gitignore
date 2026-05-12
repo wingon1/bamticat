@@ -1,0 +1,26 @@
+# 환경 변수
+.env
+
+# 의존성
+node_modules/
+
+# Electron 빌드 산출물
+dist/
+out/
+build/
+
+# macOS
+.DS_Store
+
+# 에디터
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# 로그
+*.log
+npm-debug.log*
+
+# 앱 데이터 (userData)
+app-data/
